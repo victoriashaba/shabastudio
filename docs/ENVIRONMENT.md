@@ -23,17 +23,17 @@ Checked on 13 Dec 2026 in a Claude Code cloud session. Re-run `scripts/env_check
 | Python 3.13 | Installed, with numpy and Pillow |
 | Node.js 22 / npm 10 | Installed |
 | Fonts | Inter and Inter Display (all weights), DejaVu, Free fonts |
-| Speech transcription | **Not installed** (no Whisper or faster-whisper) |
+| Speech transcription | **faster-whisper 1.2.1** with the Whisper `large-v3-turbo` model (int8, CPU), stored in `models/` (1.6 GB, not in Git). Installed automatically in new sessions by the environment setup script; the model downloads on first use (about 1 minute) |
 | yt-dlp | Not installed (YouTube is blocked by the network policy anyway) |
 
-## Network (limited policy)
+## Network (limited policy, cloud environment "shabastudio")
 
 | Host | Status | Meaning |
 |---|---|---|
-| `www.googleapis.com` (Drive API) | Allowed, needs a login token | Route for downloading Drive files |
+| `www.googleapis.com` (Drive API) | Allowed. A temporary read-only token is saved as an environment network secret | Route for downloading Drive files |
 | `drive.google.com`, `drive.usercontent.google.com` | Blocked | Share-link downloads do not work |
 | `youtube.com` | Blocked | The reference video cannot be watched or downloaded here |
-| `huggingface.co` | Blocked | Whisper model weights cannot be downloaded yet |
+| `huggingface.co`, `us.aws.cdn.hf.co` (+ older HF CDN hosts) | Allowed | Whisper model downloads |
 | PyPI, npm, GitHub | Allowed | Python and Node packages can be installed |
 
 ## Google Drive raw footage
@@ -55,4 +55,9 @@ Checked on 13 Dec 2026 in a Claude Code cloud session. Re-run `scripts/env_check
 
 * Branded 6-second 1080×1920 test card: rendered in 1.9 s.
 * 15–30 s vertical export from 1080p source: roughly 20–60 s. A 4K or HEVC 10-bit HDR source may take 2–4× longer.
-* faster-whisper transcription (once installed): roughly real time or faster on CPU for a 30 s clip.
+* faster-whisper: the model loads in about 10–60 s; a 30 s clip should take well under a minute on CPU.
+
+## Known compatibility notes
+
+* faster-whisper 1.2.1's built-in decoder fails with PyAV 19 (`metadata_errors` argument). `scripts/transcribe.py` avoids it: FFmpeg extracts 16 kHz mono audio and the samples go to Whisper directly.
+* Hugging Face's Xet transfer protocol is turned off (`HF_HUB_DISABLE_XET=1`), so downloads use plain HTTPS through the allowed hosts.

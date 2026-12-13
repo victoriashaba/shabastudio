@@ -27,6 +27,7 @@ docs/                environment report and workflow notes
 | `scripts/env_check.sh` | Reports CPU, RAM, disk, FFmpeg features, transcription tools and fonts |
 | `scripts/fetch_drive.sh <id> <name.mp4> [bytes]` | Downloads one of your Drive files through the Drive API (resumable), then checks it |
 | `scripts/probe_media.py <file> [--full-decode]` | Confirms a file is a playable video: streams, rotation, frame rate, HDR, faststart, decode test |
+| `scripts/transcribe.py <file> [--start --end]` | Word-level transcript (JSON + SRT + TXT) with faster-whisper, free and local |
 
 ## Configuration
 
