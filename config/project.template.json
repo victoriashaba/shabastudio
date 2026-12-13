@@ -1,0 +1,28 @@
+{
+  "_note": "Copy this to config/local.<project>.json for each edit. local*.json files stay out of Git, because they can name private files.",
+  "project_id": "test-001",
+  "title": "15-30 second editing test",
+  "source": {
+    "file": "footage/raw/COACH.mp4",
+    "drive_file_id": "<put the Drive file ID here: local file only>"
+  },
+  "segment": { "in": "00:00:00.000", "out": "00:00:25.000" },
+  "output_preset": "vertical_1080x1920",
+  "reframe": { "mode": "center", "_options": "center | face-track | manual-x" },
+  "cleanup": {
+    "remove_silences_longer_than_s": 0.6,
+    "keep_padding_s": 0.12,
+    "remove_filler_words": ["um", "uh", "erm"]
+  },
+  "audio": { "denoise": "light", "voice_eq": true, "compressor": true, "loudness_lufs": -14 },
+  "color": { "hdr_to_sdr": "auto", "look": "clean-warm", "lut": null },
+  "captions": { "enabled": true, "style": "word-pop", "language": "en" },
+  "branding": {
+    "hook_title": null,
+    "lower_third": { "name": "Shaba Victoria", "role": "Founder, SHABASTUDIO" },
+    "logo_bug": false,
+    "end_card": { "enabled": true, "seconds": 2.0, "cta": "Follow SHABASTUDIO for more AI creation tips" }
+  },
+  "broll": [],
+  "music": { "file": null, "duck_under_voice": true }
+}

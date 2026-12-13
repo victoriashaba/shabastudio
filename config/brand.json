@@ -1,0 +1,48 @@
+{
+  "brand_name": "SHABASTUDIO",
+  "display_name": "SHABA STUDIO",
+  "tagline": "Your Favorite AI Photographer",
+  "_note_colors": "Proposed hex values for purple, lilac, white and black. Replace them with your exact brand codes if you have them.",
+  "colors": {
+    "purple": { "hex": "#5E2B97", "role": "Primary: lower-third bars, title cards, end card background" },
+    "lilac":  { "hex": "#C9A7EB", "role": "Secondary: highlighted caption word, accent lines, progress bar" },
+    "white":  { "hex": "#FFFFFF", "role": "Caption text, titles on dark or purple" },
+    "black":  { "hex": "#0B0A10", "role": "Backgrounds, caption outline and shadow" }
+  },
+  "typography": {
+    "_note": "Inter is installed in this cloud container. Licensed brand fonts can go in assets/fonts (kept out of Git).",
+    "headline": { "family": "Inter Display", "weight": "ExtraBold", "case": "upper", "tracking": 0.02 },
+    "captions": { "family": "Inter", "weight": "ExtraBold", "case": "sentence" },
+    "lower_third": { "family": "Inter", "weight": "SemiBold" }
+  },
+  "captions": {
+    "style": "word-pop",
+    "max_words_per_line": 4,
+    "max_lines": 2,
+    "text_color": "white",
+    "active_word_color": "lilac",
+    "outline_color": "black",
+    "outline_px": 6,
+    "shadow_px": 3,
+    "font_size_vertical_px": 78,
+    "font_size_landscape_px": 64,
+    "position_vertical": "lower-middle (about 62% down, above platform UI)",
+    "position_landscape": "bottom-centre, 8% margin"
+  },
+  "safe_zones": {
+    "vertical_1080x1920": { "top_px": 220, "bottom_px": 420, "left_px": 60, "right_px": 140,
+      "_note": "Keeps text clear of TikTok, Reels and Shorts buttons and captions." },
+    "landscape_1920x1080": { "top_px": 54, "bottom_px": 86, "left_px": 96, "right_px": 96 }
+  },
+  "motion": {
+    "caption_pop_ms": 120,
+    "title_in_ms": 300,
+    "default_transition": "hard cut",
+    "accent_transition": "quick zoom-punch (105-110%) on key words"
+  },
+  "audio": {
+    "loudness_target_lufs": -14,
+    "true_peak_dbtp": -1.0,
+    "music_duck_db": -18
+  }
+}

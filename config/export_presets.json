@@ -1,0 +1,41 @@
+{
+  "_note": "H.264 + AAC MP4 with +faststart plays everywhere: phones, TikTok, Instagram, YouTube and WhatsApp.",
+  "presets": {
+    "vertical_1080x1920": {
+      "use_for": "Reels, TikTok, YouTube Shorts",
+      "width": 1080, "height": 1920, "fps": 30,
+      "video": { "codec": "libx264", "crf": 18, "preset": "medium", "profile": "high", "level": "4.2",
+                 "pix_fmt": "yuv420p", "maxrate": "12M", "bufsize": "24M", "gop_seconds": 1 },
+      "audio": { "codec": "aac", "bitrate": "192k", "sample_rate": 48000, "channels": 2 },
+      "container": { "format": "mp4", "movflags": "+faststart" },
+      "loudness_lufs": -14
+    },
+    "landscape_1920x1080": {
+      "use_for": "YouTube long-form, tutorials",
+      "width": 1920, "height": 1080, "fps": 30,
+      "video": { "codec": "libx264", "crf": 18, "preset": "medium", "profile": "high", "level": "4.2",
+                 "pix_fmt": "yuv420p", "maxrate": "16M", "bufsize": "32M", "gop_seconds": 1 },
+      "audio": { "codec": "aac", "bitrate": "256k", "sample_rate": 48000, "channels": 2 },
+      "container": { "format": "mp4", "movflags": "+faststart" },
+      "loudness_lufs": -14
+    },
+    "square_1080": {
+      "use_for": "Instagram / Facebook feed",
+      "width": 1080, "height": 1080, "fps": 30,
+      "video": { "codec": "libx264", "crf": 18, "preset": "medium", "profile": "high", "level": "4.2",
+                 "pix_fmt": "yuv420p", "maxrate": "10M", "bufsize": "20M", "gop_seconds": 1 },
+      "audio": { "codec": "aac", "bitrate": "192k", "sample_rate": 48000, "channels": 2 },
+      "container": { "format": "mp4", "movflags": "+faststart" },
+      "loudness_lufs": -14
+    },
+    "review_preview_540p": {
+      "use_for": "Fast, small preview to check on your phone before the final render",
+      "scale_short_side": 540, "fps": 30,
+      "video": { "codec": "libx264", "crf": 28, "preset": "veryfast", "profile": "main",
+                 "pix_fmt": "yuv420p" },
+      "audio": { "codec": "aac", "bitrate": "96k", "sample_rate": 48000, "channels": 2 },
+      "container": { "format": "mp4", "movflags": "+faststart" }
+    }
+  },
+  "hdr_policy": "If the source is HLG or HDR10 (common on iPhone and Android), tone-map it to SDR BT.709 before the brand colour pass, so colours and captions look the same on every platform."
+}

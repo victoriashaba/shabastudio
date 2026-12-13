@@ -1,0 +1,104 @@
+# =====================================================================
+# SHABASTUDIO video system: keep media and private material OUT of Git
+# This repository is PUBLIC. Never commit footage, exports, transcripts,
+# client material or credentials. Folders are kept with .gitkeep files.
+# =====================================================================
+
+# --- Working media folders: contents ignored, folder structure kept ---
+footage/**
+!footage/**/
+!footage/**/.gitkeep
+
+previews/**
+!previews/**/
+!previews/**/.gitkeep
+
+exports/**
+!exports/**/
+!exports/**/.gitkeep
+
+# Transcripts come from private footage, so they stay local too
+transcripts/**
+!transcripts/**/
+!transcripts/**/.gitkeep
+
+# Licensed or heavy assets (music, SFX, fonts, LUTs, overlays)
+assets/music/**
+!assets/music/**/
+!assets/music/**/.gitkeep
+assets/sfx/**
+!assets/sfx/**/
+!assets/sfx/**/.gitkeep
+assets/fonts/**
+!assets/fonts/**/
+!assets/fonts/**/.gitkeep
+assets/luts/**
+!assets/luts/**/
+!assets/luts/**/.gitkeep
+assets/overlays/**
+!assets/overlays/**/
+!assets/overlays/**/.gitkeep
+
+# --- Media file types anywhere in the repo (safety net) ---
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.mkv
+*.avi
+*.webm
+*.mts
+*.m2ts
+*.3gp
+*.mxf
+*.hevc
+*.h264
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.opus
+*.aif
+*.aiff
+*.srt
+*.vtt
+*.ass
+*.psd
+*.aep
+*.prproj
+*.drp
+*.zip
+*.part
+
+# --- AI models and caches (large, re-downloadable) ---
+models/
+.cache/
+*.bin
+*.onnx
+*.gguf
+*.safetensors
+
+# --- Secrets and local-only config ---
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+client_secret*.json
+config/local*.json
+
+# --- Tooling ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+tmp/
+
+# --- OS clutter ---
+.DS_Store
+Thumbs.db
